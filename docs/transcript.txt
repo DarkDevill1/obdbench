@@ -1,0 +1,58 @@
+$ obdbench info
+adapter    ELM327 v1.5
+protocol   ISO 15765-4 CAN, 11 bit, 500 kbaud (auto)
+battery    12.6 V
+VIN        1HGBH41JXMN109186
+MIL        on
+codes      3 stored
+supported  misfire, fuel system, components, catalyst, heated catalyst, evaporative system, secondary air, oxygen sensor
+monitors   not ready: fuel system, catalyst, heated catalyst, evaporative system, secondary air, oxygen sensor
+
+$ obdbench codes
+
+stored (2):
+  P0133  monitor                Manufacturer-specific or unlisted code in fuel and air metering, or an auxiliary emission control
+  P0301  stop driving           Cylinder 1 misfire detected
+
+pending (1):
+  P0171  fix soon               Fuel system too lean, bank 1
+
+$ obdbench live --pids rpm,speed,coolant,voltage --seconds 2
+rpm 1726                speed 50                coolant 50              voltage 12.3            
+rpm 1726                speed 50                coolant 50              voltage 12.3            
+rpm 1726                speed 50                coolant 50              voltage 12.3            
+rpm 1726                speed 50                coolant 50              voltage 12.3            
+rpm 1726                speed 50                coolant 50              voltage 12.3            
+rpm 1726                speed 50                coolant 50              voltage 12.3            
+rpm 1726                speed 50                coolant 50              voltage 12.3            
+rpm 1726                speed 50                coolant 50              voltage 12.3            
+rpm 1726                speed 50                coolant 50              voltage 12.3            
+rpm 1726                speed 50                coolant 50              voltage 12.3            
+
+$ obdbench codes --lang ar
+
+stored (2):
+  P0133  تحت المراقبة           كود خاص بالشركة المصنعة أو غير مدرج في منظومة الوقود والهواء أو أحد ملحقات التحكم في العادم
+  P0301  أوقف القيادة           احتراق غير منتظم في الأسطوانة 1
+
+pending (1):
+  P0171  يجب الإصلاح قريبًا     خليط الوقود فقير جدًا في البنك الأول
+
+$ obdbench clear
+Clearing codes erases the freeze frame and resets the readiness monitors.
+It also hides a problem instead of fixing it: the light goes out, the cause stays.
+Nothing was cleared. Re-run with --yes if you mean it.
+
+$ obdbench codes --record /tmp/session.jsonl
+recording has 12 command/reply pairs
+
+$ obdbench replay --file /tmp/session.jsonl
+replaying 12 recorded exchanges against ELM327 v1.5
+
+stored (2):
+  P0133  monitor                Manufacturer-specific or unlisted code in fuel and air metering, or an auxiliary emission control
+  P0301  stop driving           Cylinder 1 misfire detected
+
+pending (1):
+  P0171  fix soon               Fuel system too lean, bank 1
+
